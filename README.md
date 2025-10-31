@@ -117,24 +117,29 @@ Fetches a CSV directory of all users in the workspace.
 
 ### Environment Variables (Quick Reference)
 
-| Variable                       | Required? | Default                   | Description                                                                                                                                                                                                                                                                               |
-|--------------------------------|-----------|---------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `SLACK_MCP_XOXC_TOKEN`         | Yes*      | `nil`                     | Slack browser token (`xoxc-...`)                                                                                                                                                                                                                                                          |
-| `SLACK_MCP_XOXD_TOKEN`         | Yes*      | `nil`                     | Slack browser cookie `d` (`xoxd-...`)                                                                                                                                                                                                                                                     |
-| `SLACK_MCP_XOXP_TOKEN`         | Yes*      | `nil`                     | User OAuth token (`xoxp-...`) — alternative to xoxc/xoxd                                                                                                                                                                                                                                  |
-| `SLACK_MCP_PORT`               | No        | `13080`                   | Port for the MCP server to listen on                                                                                                                                                                                                                                                      |
-| `SLACK_MCP_HOST`               | No        | `127.0.0.1`               | Host for the MCP server to listen on                                                                                                                                                                                                                                                      |
-| `SLACK_MCP_SSE_API_KEY`        | No        | `nil`                     | Bearer token for SSE transport                                                                                                                                                                                                                                                            |
-| `SLACK_MCP_PROXY`              | No        | `nil`                     | Proxy URL for outgoing requests                                                                                                                                                                                                                                                           |
-| `SLACK_MCP_USER_AGENT`         | No        | `nil`                     | Custom User-Agent (for Enterprise Slack environments)                                                                                                                                                                                                                                     |
-| `SLACK_MCP_SERVER_CA`          | No        | `nil`                     | Path to CA certificate                                                                                                                                                                                                                                                                    |
-| `SLACK_MCP_SERVER_CA_INSECURE` | No        | `false`                   | Trust all insecure requests (NOT RECOMMENDED)                                                                                                                                                                                                                                             |
-| `SLACK_MCP_ADD_MESSAGE_TOOL`   | No        | `nil`                     | Enable message posting via `conversations_add_message` by setting it to true for all channels, a comma-separated list of channel IDs to whitelist specific channels, or use `!` before a channel ID to allow all except specified ones, while an empty value disables posting by default. |
-| `SLACK_MCP_ADD_MESSAGE_MARK`   | No        | `nil`                     | When the `conversations_add_message` tool is enabled, any new message sent will automatically be marked as read.                                                                                                                                                                          |
-| `SLACK_MCP_USERS_CACHE`        | No        | `.users_cache.json`       | Path to the users cache file. Used to cache Slack user information to avoid repeated API calls on startup.                                                                                                                                                                                |
-| `SLACK_MCP_CHANNELS_CACHE`     | No        | `.channels_cache_v2.json` | Path to the channels cache file. Used to cache Slack channel information to avoid repeated API calls on startup.                                                                                                                                                                          |
+| Variable | Required? | Default | Description |
+| --- | --- | --- | --- |
+| `SLACK_MCP_XOXC_TOKEN` | Yes* | `nil` | Slack browser token (`xoxc-...`). |
+| `SLACK_MCP_XOXD_TOKEN` | Yes* | `nil` | Slack browser cookie `d` (`xoxd-...`). |
+| `SLACK_MCP_XOXP_TOKEN` | Yes* | `nil` | User OAuth token (`xoxp-...`) — alternative to xoxc/xoxd when provided directly. |
+| `SLACK_MCP_CLIENT_ID` | No | `nil` | Slack app client ID used to start the OAuth authorization code flow when no `SLACK_MCP_XOXP_TOKEN` is supplied. |
+| `SLACK_MCP_CLIENT_SECRET` | No | `nil` | Slack app client secret used with `SLACK_MCP_CLIENT_ID` for the OAuth authorization code flow. |
+| `SLACK_MCP_OAUTH_HOST` | No | `localhost` | Hostname for the local OAuth callback server. Must match the redirect URI configured in your Slack app. |
+| `SLACK_MCP_OAUTH_BIND` | No | `127.0.0.1` | Address the local OAuth callback server binds to. Set to `0.0.0.0` (and expose the port) when running inside Docker or a remote container. |
+| `SLACK_MCP_OAUTH_PORT` | No | `8765` | Port for the local OAuth callback server. Must match the redirect URI configured in your Slack app. |
+| `SLACK_MCP_PORT` | No | `13080` | Port for the MCP server to listen on. |
+| `SLACK_MCP_HOST` | No | `127.0.0.1` | Host for the MCP server to listen on. |
+| `SLACK_MCP_SSE_API_KEY` | No | `nil` | Bearer token for SSE transport. |
+| `SLACK_MCP_PROXY` | No | `nil` | Proxy URL for outgoing requests. |
+| `SLACK_MCP_USER_AGENT` | No | `nil` | Custom User-Agent (for Enterprise Slack environments). |
+| `SLACK_MCP_SERVER_CA` | No | `nil` | Path to CA certificate. |
+| `SLACK_MCP_SERVER_CA_INSECURE` | No | `false` | Trust all insecure requests (NOT RECOMMENDED). |
+| `SLACK_MCP_ADD_MESSAGE_TOOL` | No | `nil` | Enable message posting via `conversations_add_message`. Set to `true` for all channels, provide a comma-separated list to allow specific channels, or prefix with `!` to block listed channels. |
+| `SLACK_MCP_ADD_MESSAGE_MARK` | No | `nil` | When the `conversations_add_message` tool is enabled, any new message sent will automatically be marked as read. |
+| `SLACK_MCP_USERS_CACHE` | No | `.users_cache.json` | Path to the users cache file. Used to cache Slack user information to avoid repeated API calls on startup. |
+| `SLACK_MCP_CHANNELS_CACHE` | No | `.channels_cache_v2.json` | Path to the channels cache file. Used to cache Slack channel information to avoid repeated API calls on startup. |
 
-*You need either `xoxp` **or** both `xoxc`/`xoxd` tokens for authentication.
+*You need either an `xoxp` token (provided directly or generated via the client ID/secret OAuth flow) **or** both `xoxc`/`xoxd` tokens for authentication.*
 
 ### Limitations matrix & Cache
 

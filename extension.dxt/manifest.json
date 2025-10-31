@@ -31,6 +31,11 @@
         "SLACK_MCP_XOXC_TOKEN": "${user_config.xoxc_token}",
         "SLACK_MCP_XOXD_TOKEN": "${user_config.xoxd_token}",
         "SLACK_MCP_XOXP_TOKEN": "${user_config.xoxp_token}",
+        "SLACK_MCP_CLIENT_ID": "${user_config.client_id}",
+        "SLACK_MCP_CLIENT_SECRET": "${user_config.client_secret}",
+        "SLACK_MCP_OAUTH_HOST": "${user_config.oauth_host}",
+        "SLACK_MCP_OAUTH_BIND": "${user_config.oauth_bind}",
+        "SLACK_MCP_OAUTH_PORT": "${user_config.oauth_port}",
         "SLACK_MCP_USER_AGENT": "${user_config.user_agent}",
         "SLACK_MCP_ADD_MESSAGE_TOOL": "${user_config.add_message_tool}",
         "SLACK_MCP_USERS_CACHE": "${HOME}/.users_cache.json",
@@ -75,6 +80,44 @@
       "title": "Value for xoxp token",
       "description": "The xoxp token for Slack MCP Server. IMPORTANT: Use it only when you don't use xoxc/xoxd pair. This token is used to authenticate the server with Slack's API using OAuth2. Please see https://github.com/korotovsky/slack-mcp-server/blob/master/docs/01-authentication-setup.md#alternative-using-slack_mcp_xoxp_token-user-oauth info on how to obtain it.",
       "sensitive": true,
+      "required": false
+    },
+    "client_id": {
+      "type": "string",
+      "title": "Slack app client ID",
+      "description": "Optional client ID for running the OAuth authorization code flow instead of pasting an xoxp token manually.",
+      "sensitive": false,
+      "required": false
+    },
+    "client_secret": {
+      "type": "string",
+      "title": "Slack app client secret",
+      "description": "Optional client secret used together with the client ID to run the OAuth authorization code flow.",
+      "sensitive": true,
+      "required": false
+    },
+    "oauth_host": {
+      "type": "string",
+      "title": "OAuth redirect host",
+      "description": "Hostname registered in your Slack app redirect URLs (defaults to localhost when empty).",
+      "default": "",
+      "sensitive": false,
+      "required": false
+    },
+    "oauth_bind": {
+      "type": "string",
+      "title": "OAuth bind address",
+      "description": "Address for the local OAuth callback server to bind (set to 0.0.0.0 when running inside Docker).",
+      "default": "",
+      "sensitive": false,
+      "required": false
+    },
+    "oauth_port": {
+      "type": "string",
+      "title": "OAuth redirect port",
+      "description": "Port used in the Slack app redirect URL (defaults to 8765 when empty).",
+      "default": "",
+      "sensitive": false,
       "required": false
     },
     "user_agent": {

@@ -280,6 +280,23 @@ func New(transport string, logger *zap.Logger) *ApiProvider {
 
 	// Check for XOXP token first (User OAuth)
 	xoxpToken := os.Getenv("SLACK_MCP_XOXP_TOKEN")
+	if xoxpToken == "" {
+		clientID := os.Getenv("SLACK_MCP_CLIENT_ID")
+		clientSecret := os.Getenv("SLACK_MCP_CLIENT_SECRET")
+		if clientID != "" || clientSecret != "" {
+			if clientID == "" || clientSecret == "" {
+				logger.Fatal("Authentication required: Both SLACK_MCP_CLIENT_ID and SLACK_MCP_CLIENT_SECRET must be provided for OAuth code flow")
+			}
+			token, oauthErr := performOAuthCodeFlow(context.Background(), clientID, clientSecret, logger)
+			if oauthErr != nil {
+				logger.Fatal("Failed to complete Slack OAuth code flow", zap.Error(oauthErr))
+			}
+			xoxpToken = token
+			if err := os.Setenv("SLACK_MCP_XOXP_TOKEN", xoxpToken); err != nil {
+				logger.Warn("Unable to propagate Slack OAuth token to environment", zap.Error(err))
+			}
+		}
+	}
 	if xoxpToken != "" {
 		authProvider, err = auth.NewValueAuth(xoxpToken, "")
 		if err != nil {

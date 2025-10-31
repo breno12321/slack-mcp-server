@@ -12,6 +12,7 @@ For [Claude Desktop](https://claude.ai/download) users, you can use the DXT exte
 5. Fill all required configuration fields
     - Authentication method: `xoxc/xoxd` or `xoxp`.
     - Value for `SLACK_MCP_XOXC_TOKEN` and `SLACK_MCP_XOXD_TOKEN` in case of `xoxc/xoxd` method, or `SLACK_MCP_XOXP_TOKEN` in case of `xoxp`.
+    - Alternatively, provide `SLACK_MCP_CLIENT_ID` and `SLACK_MCP_CLIENT_SECRET` to let the server run the OAuth authorization code flow and fetch the `xoxp-` token automatically (ensure the redirect URL matches your Slack app configuration).
     - You may also enable `Add Message Tool` to allow posting messages to channels.
     - You may also change User-Agent if needed if you have Enterprise Slack.
 6. Enbale MCP Server.
@@ -56,6 +57,30 @@ Open your `claude_desktop_config.json` and add the mcp server to the list of `mc
   }
 }
 ```
+
+**Option 1b: Using OAuth Client Credentials**
+
+``` json
+{
+  "mcpServers": {
+    "slack": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "slack-mcp-server@latest",
+        "--transport",
+        "stdio"
+      ],
+      "env": {
+        "SLACK_MCP_CLIENT_ID": "1234567890.1234567890",
+        "SLACK_MCP_CLIENT_SECRET": "your-client-secret"
+      }
+    }
+  }
+}
+```
+
+The callback server listens on `http://localhost:8765/slack/oauth/callback` by default. Set `SLACK_MCP_OAUTH_HOST`, `SLACK_MCP_OAUTH_BIND`, and/or `SLACK_MCP_OAUTH_PORT` if your Slack app is registered with a different redirect URL.
 
 **Option 2: Using XOXC/XOXD Tokens**
 ``` json
@@ -105,6 +130,37 @@ Open your `claude_desktop_config.json` and add the mcp server to the list of `mc
   }
 }
 ```
+
+**Option 1b: Using OAuth Client Credentials**
+
+```json
+{
+  "mcpServers": {
+    "slack": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "SLACK_MCP_CLIENT_ID",
+        "-e",
+        "SLACK_MCP_CLIENT_SECRET",
+        "ghcr.io/korotovsky/slack-mcp-server",
+        "mcp-server",
+        "--transport",
+        "stdio"
+      ],
+      "env": {
+        "SLACK_MCP_CLIENT_ID": "1234567890.1234567890",
+        "SLACK_MCP_CLIENT_SECRET": "your-client-secret"
+      }
+    }
+  }
+}
+```
+
+When running via Docker, set `SLACK_MCP_OAUTH_BIND=0.0.0.0` and expose port `8765` (or your custom port) so the callback server is reachable from your browser.
 
 **Option 2: Using XOXC/XOXD Tokens**
 ```json
